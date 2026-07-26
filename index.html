@@ -60,7 +60,7 @@ nav.scrolled .nav-links{opacity:1;pointer-events:auto}
 
 /* HERO */
 #hero{position:relative;width:100%;height:97vh;overflow:hidden}
-.hero-panel{position:absolute;top:0;left:0;width:25%;height:100%;background:rgba(0,0,0,.25);z-index:3}
+.hero-panel{position:absolute;top:0;left:0;width:clamp(280px, 25%, 420px);height:100%;background:rgba(0,0,0,.55);z-index:3}
 .hero-img-wrap{position:absolute;inset:0;z-index:1}
 .hero-img{width:100%;height:100%;display:block;object-fit:cover;object-position:center center}
 .hero-fade{display:none}
@@ -75,7 +75,7 @@ nav.scrolled .nav-links{opacity:1;pointer-events:auto}
   position:absolute;
   bottom:8%;
   left:0;
-  width:25%;
+  width:clamp(280px, 25%, 420px);
   z-index:5;
   padding:0 48px;
   box-sizing:border-box;
@@ -97,7 +97,7 @@ nav.scrolled .nav-links{opacity:1;pointer-events:auto}
 .hero-nav .hero-nav-primary a{font-weight:700}
 
 /* BAND PHOTO ON HERO */
-.parallax-band{position:absolute;z-index:4;pointer-events:none;top:8%;bottom:8%;left:62.5%;transform:translateX(-50%);width:60vw;max-width:820px;overflow:hidden}
+.parallax-band{position:absolute;z-index:4;pointer-events:none;top:8%;bottom:8%;left:calc(50% + clamp(280px, 25%, 420px) / 2);transform:translateX(-50%);width:60vw;max-width:1100px;overflow:hidden}
 .parallax-band img{display:block;width:100%;height:100%;object-fit:cover;box-shadow:0 20px 80px rgba(0,0,0,.85),0 8px 30px rgba(0,0,0,.7),0 2px 10px rgba(0,0,0,.5);border-radius:2px}
 .hero-spacer{display:none}
 
@@ -148,14 +148,22 @@ a[href="#listen"]{display:none}
 .shows-label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-family:'Lato',sans-serif;font-weight:400}
 
 /* Featured upcoming shows */
-.shows-featured{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-bottom:56px}
-.featured-card{border:none;overflow:visible;background:rgba(12,30,16,.45);display:flex;flex-direction:row}
-.featured-flyer{width:55%;flex-shrink:0;overflow:visible;margin:-18px 0 -18px -8px;z-index:1}
-.featured-flyer img{width:100%;height:auto;display:block;box-shadow:0 4px 20px rgba(0,0,0,.5);transition:transform .3s;transform:rotate(-1.5deg)}
-.featured-card:hover .featured-flyer img{transform:rotate(-2deg) scale(1.02)}
-.featured-info{padding:24px 28px;display:flex;flex-direction:column;justify-content:center}
+.shows-featured{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:40px;padding:40px 0 20px 0;margin-bottom:56px}
+.featured-card{position:relative;display:flex;flex-direction:row;overflow:visible;background:none;align-self:flex-end;align-items:flex-end;border:none;flex-shrink:0;max-width:calc(50% - 20px)}
+.featured-card.hidden-show{display:none}
+.featured-card::before{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--info-h,0);background:rgba(12,30,16,.45);z-index:0}
+.featured-flyer{flex-shrink:0;overflow:visible;z-index:2;display:flex;align-items:flex-end;margin-bottom:-12px;height:528px}
+.featured-flyer img{height:100%;width:auto;display:block;box-shadow:0 4px 20px rgba(0,0,0,.5);transform:rotate(var(--tilt,-1.5deg));transition:transform .3s}
+.featured-card:hover .featured-flyer img{transform:rotate(var(--tilt,-1.5deg)) scale(1.02)}
+.featured-flyer.no-flyer{aspect-ratio:11/17;border:1px dashed var(--border);box-sizing:border-box;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.02)}
+.featured-flyer.no-flyer .no-flyer-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 16px;line-height:1.6}
+.featured-info{padding:22px 22px 22px 28px;align-self:flex-end;position:relative;z-index:1;box-sizing:border-box}
 .featured-date{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .featured-event{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:var(--light);line-height:1.35;margin-bottom:6px}
+.featured-event s,.past-card-info .show-event s{opacity:.55}
+.featured-festival{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+.featured-festival a{color:inherit;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.featured-festival a:hover{color:var(--white)}
 .featured-venue{font-size:13px;color:var(--dim);line-height:1.5;margin-top:10px}
 .featured-time{font-size:12px;color:var(--muted);margin-top:3px}
 .featured-upcoming{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:6px 14px;margin-bottom:12px}
@@ -163,15 +171,25 @@ a[href="#listen"]{display:none}
 /* Past shows header */
 .shows-past-header{
   font-family:'Lato',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--dim);padding:0;margin:24px 0 0 0;
+  color:var(--dim);padding:0;margin:64px 0 0 0;
 }
 
 /* Past shows — horizontal scroll */
-.shows-past{display:block;margin-top:32px}
+.shows-past{display:block;margin-top:16px;padding-bottom:64px}
 .past-scroll-wrap{position:relative}
-.past-grid{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+.past-grid{display:flex;align-items:flex-end;gap:40px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding:40px 0 20px 12px}
 .past-grid::-webkit-scrollbar{display:none}
-.past-card{border:none;overflow:hidden;background:rgba(12,30,16,.45);min-width:calc(25% - 9px);max-width:calc(25% - 9px);flex-shrink:0}
+.past-card{border:none;overflow:hidden;background:rgba(12,30,16,.45);min-width:calc((100% - 72px) / 3.5);max-width:calc((100% - 72px) / 3.5);flex-shrink:0}
+.past-card.has-flyer{position:relative;display:flex;flex-direction:row;overflow:visible;background:none;align-self:flex-end;align-items:flex-end}
+.past-card.has-flyer .past-card-flyerwrap{width:55%;flex-shrink:0;overflow:visible;z-index:2;display:flex;align-items:flex-end;margin-bottom:-12px;height:340px}
+.past-card.has-flyer .past-card-flyerwrap img{height:100%;width:auto;display:block;box-shadow:0 4px 16px rgba(0,0,0,.5);transform:rotate(var(--tilt,-1.5deg))}
+.past-card.has-flyer.flyer-vertical .past-card-flyerwrap{height:400px}
+.past-card.has-flyer.flyer-square .past-card-flyerwrap{height:340px}
+.past-card.has-flyer.flyer-horizontal .past-card-flyerwrap{height:280px}
+.past-card.has-flyer.venue-logo .past-card-flyerwrap{width:40%;margin-bottom:0;height:var(--info-h,auto);overflow:hidden;align-items:center;justify-content:center;z-index:1;padding:14px}
+.past-card.has-flyer.venue-logo .past-card-flyerwrap img{height:auto;width:auto;max-height:100%;max-width:100%;object-fit:contain;box-shadow:none;transform:none;opacity:.5}
+.past-card.has-flyer::before{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--info-h,0);background:rgba(12,30,16,.45);z-index:0}
+.past-card.has-flyer .past-card-info{padding:18px 18px 18px 24px;min-width:0;flex:1;align-self:flex-end;position:relative;z-index:1;box-sizing:border-box}
 .past-scroll-arrow{position:absolute;top:50%;transform:translateY(-50%);background:var(--offblack);border:1px solid var(--border);color:var(--dim);width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;z-index:2;font-size:14px}
 .past-scroll-arrow.right{right:-20px}
 .past-scroll-arrow.left{left:-20px}
@@ -181,16 +199,53 @@ a[href="#listen"]{display:none}
 .past-card-flyer img{width:100%;height:100%;object-fit:cover;display:block}
 .past-card-flyer.landscape{aspect-ratio:17/11}
 .past-card-info{padding:16px 18px}
+.past-card-info .show-recent-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--black);background:var(--muted);padding:4px 10px;margin-bottom:8px}
 .past-card-info .show-date{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.past-card-info .show-festival{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+.past-card-info .show-festival a{color:inherit;text-decoration:underline;text-underline-offset:2px;transition:color .2s}
+.past-card-info .show-festival a:hover{color:var(--white)}
 .past-card-info .show-event{font-family:'Playfair Display',serif;font-size:14px;font-weight:400;color:var(--light);line-height:1.35;margin-bottom:5px}
 .past-card-info .show-venue{font-size:11px;color:var(--dim);line-height:1.5}
 .past-card-info .show-time{font-size:10px;color:var(--muted);margin-top:4px}
 
 /* MOBILE */
+@media(max-width:1400px){
+  .featured-flyer{height:400px}
+  .featured-event{font-size:16px}
+  .featured-venue{font-size:11px}
+  .featured-time{font-size:11px}
+  .featured-date{font-size:11px}
+  .featured-info{padding:16px 16px 16px 22px}
+  .about-text{font-size:16px}
+  .parallax-band{width:62vw}
+}
+@media(max-width:1200px){
+  .featured-flyer{height:320px}
+  .featured-event{font-size:14px}
+  .featured-venue{font-size:10px}
+  .featured-time{font-size:10px}
+  .featured-info{padding:14px 14px 14px 18px}
+  .about-text{font-size:14px;line-height:1.7}
+  .hero-nav a{font-size:11px}
+  .parallax-band{width:66vw}
+}
 @media(max-width:1024px){
-  .shows-featured{grid-template-columns:1fr}
-  .featured-flyer{width:35%}
-  .parallax-band{width:65vw;left:55%}
+  .featured-card{max-width:100%}
+  .featured-flyer{height:418px}
+  .featured-event{font-size:20px}
+  .featured-venue{font-size:13px}
+  .featured-time{font-size:12px}
+  .featured-date{font-size:12px}
+  .featured-info{padding:22px 22px 22px 28px}
+  .hero-nav{top:110px}
+  .about-text{font-size:13px;line-height:1.7}
+  .hero-nav a{font-size:11px}
+  .parallax-band{width:70vw}
+  .past-card{min-width:calc((100% - 48px) / 2.5);max-width:calc((100% - 48px) / 2.5)}
+  .past-card.has-flyer .past-card-flyerwrap{height:280px}
+  .past-card.has-flyer.flyer-vertical .past-card-flyerwrap{height:320px}
+  .past-card.has-flyer.flyer-square .past-card-flyerwrap{height:280px}
+  .past-card.has-flyer.flyer-horizontal .past-card-flyerwrap{height:220px}
 }
 @media(max-width:768px){
   nav{padding:18px 48px;justify-content:flex-start}
@@ -207,7 +262,7 @@ a[href="#listen"]{display:none}
   .hero-about{position:relative;width:100%;padding:20px 48px 48px;text-align:left;bottom:auto;background:var(--navbg);margin-top:-60px;z-index:3}
   .hero-about::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:160px;background:linear-gradient(to top,var(--navbg),transparent);pointer-events:none}
   .parallax-band{height:97vh}
-  .about-text{font-size:17px;max-width:85vw;margin:0;line-height:1.9}
+  .about-text{font-size:15px;max-width:90vw;margin:0;line-height:1.55}
   .hero-nav{display:none}
   #hero{height:auto;min-height:0;display:flex;flex-direction:column}
   .parallax-band{order:1}
@@ -217,11 +272,15 @@ a[href="#listen"]{display:none}
   .parallax-band img{object-fit:cover;object-position:center center}
   #listen{padding:24px 48px 32px}
   #shows{padding:36px 48px}
-  .shows-featured{grid-template-columns:1fr}
-  .featured-card{flex-direction:column;overflow:visible}
-  .featured-flyer{width:100%;margin:0 0 -8px 0;overflow:visible}
-  .featured-flyer img{transform:rotate(-1.5deg);box-shadow:0 4px 20px rgba(0,0,0,.5)}
-  .past-card{min-width:calc(50% - 6px);max-width:calc(50% - 6px)}
+  .featured-card{width:100%;flex-direction:column;align-items:center;text-align:center}
+  .featured-flyer{height:352px;margin-bottom:16px}
+  .featured-info{align-self:center;padding:0 12px 22px}
+  .past-grid{scroll-snap-type:x mandatory}
+  .past-card{min-width:calc(50% - 6px);max-width:calc(50% - 6px);scroll-snap-align:center}
+  .past-card.has-flyer{min-width:calc(75% - 6px);max-width:calc(75% - 6px);flex-direction:column;align-items:center;text-align:center}
+  .past-card.has-flyer .past-card-flyerwrap,
+  .past-card.has-flyer.venue-logo .past-card-flyerwrap{width:100%;margin-bottom:12px;justify-content:center}
+  .past-card.has-flyer .past-card-info{align-self:center;padding:0 12px 16px}
   #site-footer{padding:48px 48px 36px}
   .footer-grid{grid-template-columns:1fr;gap:32px}
   .footer-base{flex-direction:column;gap:16px;text-align:center}
@@ -242,17 +301,17 @@ a[href="#listen"]{display:none}
 .footer-cta-btn.solid:hover{background:var(--light) !important}
 .footer-cta-btn.outline:hover{border-color:var(--white) !important;color:var(--white) !important}
 .footer-col-label,.footer-cta-eyebrow{color:var(--dim) !important}
-#shows{border-top:1px solid var(--border);padding:48px 48px}
+#shows{border-top:1px solid var(--border);padding:48px 48px 160px}
 #site-footer{border-top:1px solid var(--border)}
 
 /* PHOTOS */
 #photos{background:#010201;border-top:1px solid var(--border);padding:96px 48px;scroll-margin-top:30px}
 .photos-header{margin-bottom:32px;padding-top:16px}
 .photos-label{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
-.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:4px}
-.photo-item{overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--dark)}
-.photo-item.feat-l{grid-column:1/3;grid-row:span 2}
-.photo-item.feat-r{grid-column:3/5;grid-row:span 2}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:4px}
+.photo-item{overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--dark)}
+.photo-item.feat-l{grid-column:1/2;grid-row:span 2;aspect-ratio:4/6}
+.photo-item.feat-r{grid-column:3/4;grid-row:span 2;aspect-ratio:4/6}
 .photo-item.placeholder{background:var(--black);cursor:default}
 .photo-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease,filter .3s ease;filter:brightness(.88)}
 .photo-item:hover img{transform:scale(1.05);filter:brightness(1)}
@@ -267,8 +326,7 @@ a[href="#listen"]{display:none}
 .lb-next{right:12px}
 @media(max-width:768px){
   #photos{padding:48px 48px}
-  .photo-grid{grid-template-columns:repeat(2,1fr);gap:3px}
-  .photo-item.feat-l,.photo-item.feat-r{grid-column:1/3;grid-row:span 2}
+  .photo-grid{gap:3px}
 }
 
 /* FLYER HOVER DETAIL — desktop only */
@@ -284,8 +342,9 @@ a[href="#listen"]{display:none}
     transition:opacity .25s ease;
   }
   .flyer-overlay.active{opacity:1;pointer-events:auto}
+  .flyer-overlay-inner{display:flex;align-items:center;gap:32px;max-width:85vw;max-height:90vh}
   .flyer-overlay img{
-    max-width:70vmin;max-height:85vh;
+    max-width:60vmin;max-height:80vh;
     object-fit:contain;display:block;
     box-shadow:0 24px 80px rgba(0,0,0,.9),0 4px 20px rgba(0,0,0,.6);
     border-radius:2px;
@@ -293,6 +352,15 @@ a[href="#listen"]{display:none}
     opacity:0;transform:scale(.92);
   }
   .flyer-overlay.active img{opacity:1;transform:scale(1) rotate(var(--tilt,0deg))}
+  .flyer-overlay-info{
+    opacity:0;transition:opacity .3s ease .1s;
+    max-width:240px;
+  }
+  .flyer-overlay.active .flyer-overlay-info{opacity:1}
+  .flyer-overlay-info .overlay-date{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .flyer-overlay-info .overlay-event{font-family:'Playfair Display',serif;font-size:18px;font-weight:400;color:var(--white);line-height:1.4;margin-bottom:8px}
+  .flyer-overlay-info .overlay-venue{font-size:12px;color:var(--dim);line-height:1.5}
+  .flyer-overlay-info .overlay-time{font-size:11px;color:var(--muted);margin-top:4px}
   .featured-flyer{cursor:none;position:relative}
   .flyer-cursor-tag{display:block;position:fixed;z-index:9999;pointer-events:none;opacity:0;transition:opacity .15s ease;
     font-family:'Lato',sans-serif;font-size:14px;font-weight:900;letter-spacing:.12em;
@@ -306,7 +374,7 @@ a[href="#listen"]{display:none}
 <!-- Flyer cursor tag -->
 <div class="flyer-cursor-tag" id="flyerCursorTag">Click to View</div>
 <!-- Flyer hover overlay -->
-<div class="flyer-overlay" id="flyerOverlay"><img id="flyerOverlayImg" src="" alt=""/></div>
+<div class="flyer-overlay" id="flyerOverlay"><div class="flyer-overlay-inner"><img id="flyerOverlayImg" src="" alt=""/><div class="flyer-overlay-info" id="flyerOverlayInfo"></div></div></div>
 
 <!-- NAV -->
 <nav id="navbar">
@@ -345,7 +413,7 @@ a[href="#listen"]{display:none}
   <div class="hero-panel"></div>
   <div class="hero-vignette"></div>
   <ul class="hero-nav">
-    <li class="hero-nav-primary"><a href="#shows">Upcoming Shows</a></li>
+    <li class="hero-nav-primary"><a href="#shows">Shows</a></li>
     <li><a href="#photos">Photo Gallery</a></li>
     <li><a href="https://86miles.bandcamp.com/contact?b=2867110678&n=86%20Miles" target="_blank">Contact</a></li>
   </ul>
@@ -388,8 +456,8 @@ a[href="#listen"]{display:none}
   </div>
 
   <!-- Featured upcoming shows -->
-  <div class="shows-featured">
-    <div class="featured-card">
+  <div class="shows-featured" id="featuredGrid">
+    <div class="featured-card" data-date="2026-07-17">
       <div class="featured-flyer">
         <img src="images/shows/bluemoon-jul17-2026.webp" alt="Blue Moon Tavern show flyer"/>
       </div>
@@ -401,71 +469,247 @@ a[href="#listen"]{display:none}
         <div class="featured-time">7 PM Doors &middot; 8 PM Show &middot; $15</div>
       </div>
     </div>
-    <div class="featured-card">
+    <div class="featured-card" data-date="2026-07-24">
       <div class="featured-flyer">
         <img src="images/shows/newfrontier-aug2-2026.webp" alt="New Frontier Lounge show flyer"/>
       </div>
       <div class="featured-info">
         <span class="featured-upcoming">COMING UP!</span>
         <div class="featured-date">Thu, July 24, 2026</div>
-        <div class="featured-event">86 Miles / How To Be Human / Midnight Parkway</div>
+        <div class="featured-event">86 Miles / How To Be Human / <s>Midnight Parkway</s> / Truman</div>
         <div class="featured-venue">New Frontier Lounge &middot; 301 E 25th St, Tacoma, WA</div>
         <div class="featured-time">7 PM Doors &middot; 8 PM Music &middot; $10 Adv / $15 Door</div>
+      </div>
+    </div>
+    <div class="featured-card" data-date="2026-10-09">
+      <div class="featured-flyer no-flyer">
+        <span class="no-flyer-label">Poster<br>Coming Soon</span>
+      </div>
+      <div class="featured-info">
+        <span class="featured-upcoming">COMING UP!</span>
+        <div class="featured-date">Fri, October 9, 2026</div>
+        <div class="featured-event">86 Miles w/ TBD</div>
+        <div class="featured-venue">Darrell's Tavern &middot; 18041 Aurora Ave N, Shoreline, WA</div>
+        <div class="featured-time">8 PM Doors &middot; 9 PM Show &middot; $10</div>
+      </div>
+    </div>
+    <div class="featured-card hidden-show" data-date="2026-08-29">
+      <div class="featured-flyer no-flyer">
+        <span class="no-flyer-label">Poster<br>Coming Soon</span>
+      </div>
+      <div class="featured-info">
+        <span class="featured-upcoming">COMING UP!</span>
+        <div class="featured-date">Sat, August 29, 2026</div>
+        <div class="featured-event">Yard Party w/ 86 Miles &amp; TBD</div>
+        <div class="featured-venue">Ballard, Seattle &middot; Address TBD</div>
+        <div class="featured-time">6 PM &middot; Price TBD</div>
+      </div>
+    </div>
+    <div class="featured-card" data-date="2026-11-07">
+      <div class="featured-flyer no-flyer">
+        <span class="no-flyer-label">Poster<br>Coming Soon</span>
+      </div>
+      <div class="featured-info">
+        <span class="featured-upcoming">COMING UP!</span>
+        <div class="featured-date">Sat, November 7, 2026</div>
+        <div class="featured-festival"><a href="https://cloudbreakmusicfest.org" target="_blank" rel="noopener">Cloudbreak Music Fest 2026</a></div>
+        <div class="featured-event">86 Miles / How To Be Human</div>
+        <div class="featured-venue">Tim's Tavern &middot; 9655 16th Ave SW, Seattle, WA</div>
+        <div class="featured-time">Time &amp; Price TBD</div>
       </div>
     </div>
   </div>
 
   <!-- Past shows -->
-  <h3 class="shows-past-header">Past Shows</h3>
+  <h3 class="shows-past-header">Recent Shows</h3>
   <div class="shows-past" id="pastShows">
     <div class="past-scroll-wrap">
     <div class="past-grid" id="pastGrid">
-      <div class="past-card">
+      <div class="past-card has-flyer" data-date="2025-04-05">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/darrells-apr5-2025.webp" alt="Darrell's Tavern show flyer"/>
+        </div>
         <div class="past-card-info">
           <div class="show-date">Sat, April 5, 2025</div>
-          <div class="show-event">86 Miles w/ Mettle Lark &amp; TBD</div>
-          <div class="show-venue">Darrell's Tavern &middot; Shoreline, WA</div>
+          <div class="show-event">86 Miles w/ Mettle Lark &amp; The Bluest Day</div>
+          <div class="show-venue">Darrell's Tavern &middot; 18041 Aurora Ave N, Shoreline, WA</div>
           <div class="show-time">8:00 PM</div>
         </div>
       </div>
-      <div class="past-card">
+      <div class="past-card has-flyer venue-logo" data-date="2025-03-08">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/backfiremoto-logo.webp" alt="Backfire Moto logo"/>
+        </div>
         <div class="past-card-info">
           <div class="show-date">Sat, March 8, 2025</div>
           <div class="show-event">86 Miles w/ The Bluest Day</div>
-          <div class="show-venue">Backfire Moto &middot; Seattle, WA</div>
+          <div class="show-venue">Backfire Moto &middot; 7701 Aurora Ave N, Seattle, WA</div>
           <div class="show-time">8:00 PM</div>
         </div>
       </div>
-      <div class="past-card">
+      <div class="past-card has-flyer venue-logo" data-date="2024-10-19">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/pourdecisions-logo.webp" alt="Pour Decisions logo"/>
+        </div>
         <div class="past-card-info">
           <div class="show-date">Sat, October 19, 2024</div>
           <div class="show-event">86 Miles w/ AF</div>
-          <div class="show-venue">Pour Decisions &middot; Seattle</div>
+          <div class="show-venue">Pour Decisions &middot; 8000 15th Ave NW, Seattle, WA</div>
           <div class="show-time">7:00 PM</div>
         </div>
       </div>
-      <div class="past-card">
+      <div class="past-card has-flyer" data-date="2024-09-21">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/bluemoon-sep21-2024.webp" alt="Blue Moon Tavern show flyer"/>
+        </div>
         <div class="past-card-info">
           <div class="show-date">Sat, September 21, 2024</div>
-          <div class="show-event">86 Miles w/ Coping Mechanisms</div>
-          <div class="show-venue">Blue Moon Tavern &middot; Seattle</div>
+          <div class="show-event">Rice / 86 Miles / Kills The River</div>
+          <div class="show-venue">Blue Moon Tavern &middot; 712 NE 45th St, Seattle, WA</div>
           <div class="show-time">8:00 PM</div>
         </div>
       </div>
-      <div class="past-card">
+      <div class="past-card has-flyer" data-date="2024-06-28">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/slims-jun28-2024.webp" alt="Slim's Last Chance Saloon show flyer"/>
+        </div>
         <div class="past-card-info">
           <div class="show-date">Fri, June 28, 2024</div>
           <div class="show-event">86 Miles / The Loveless Building / Olroarlo</div>
-          <div class="show-venue">Slim's Last Chance Saloon &middot; Seattle, WA</div>
+          <div class="show-venue">Slim's Last Chance Saloon &middot; 5606 First Ave S, Seattle, WA</div>
           <div class="show-time">8:00 PM</div>
         </div>
       </div>
-      <div class="past-card">
+      <div class="past-card has-flyer" data-date="2024-05-11">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/pourdecisions-may11-2024.webp" alt="Pour Decisions show flyer"/>
+        </div>
         <div class="past-card-info">
           <div class="show-date">Sat, May 11, 2024</div>
           <div class="show-event">86 Miles w/ Season of Strangers</div>
-          <div class="show-venue">Pour Decisions &middot; Seattle, WA</div>
+          <div class="show-venue">Pour Decisions &middot; 8000 15th Ave NW, Seattle, WA</div>
           <div class="show-time">7:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2024-03-08">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/tims-mar8-2024.webp" alt="Tim's Tavern show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Fri, March 8, 2024</div>
+          <div class="show-event">86 Miles / The Last Minute Maybes / Nurse Ratchett</div>
+          <div class="show-venue">Tim's Tavern &middot; 9655 16th Ave SW, Seattle, WA</div>
+          <div class="show-time">8:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer venue-logo" data-date="2024-01-27">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/darrells-logo.webp" alt="Darrell's Tavern logo"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Sat, January 27, 2024</div>
+          <div class="show-event">86 Miles / Oliver Elf Army / The Loveless Building / Tyler Donovan</div>
+          <div class="show-venue">Darrell's Tavern &middot; 18041 Aurora Ave N, Shoreline, WA</div>
+          <div class="show-time">8:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-11-18">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/slims-nov18-2023.webp" alt="Slim's Last Chance show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Sat, November 18, 2023</div>
+          <div class="show-event">86 Miles / Ol' Doris / The Civilians</div>
+          <div class="show-venue">Slim's Last Chance Saloon &middot; 5606 First Ave S, Seattle, WA</div>
+          <div class="show-time">8:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-10-21">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/bluemoon-oct21-2023.webp" alt="Blue Moon Tavern show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Sat, October 21, 2023</div>
+          <div class="show-event">86 Miles / Media House / No Monaco</div>
+          <div class="show-venue">Blue Moon Tavern &middot; 712 NE 45th St, Seattle, WA</div>
+          <div class="show-time">9:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-09-22">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/badbar-sep22-2023.webp" alt="Bad Bar show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Fri, September 22, 2023</div>
+          <div class="show-event">86 Miles w/ Glorybots &amp; RC Cars On Mars</div>
+          <div class="show-venue">Bad Bar &middot; 819 5th Ave N, Seattle, WA</div>
+          <div class="show-time">8:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-09-09">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/deadend-sep9-2023.webp" alt="Dead End Block Party flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Sat, September 9, 2023</div>
+          <div class="show-event">Dead End Block Party</div>
+          <div class="show-venue">Columbia City &middot; Seattle, WA</div>
+          <div class="show-time">2:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-07-15">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/manette-jul15-2023.webp" alt="Manette Saloon show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Sat, July 15, 2023</div>
+          <div class="show-event">86 Miles / J Waylon / Stay the Fall</div>
+          <div class="show-venue">Manette Saloon &middot; 2113 E 11th St, Bremerton, WA</div>
+          <div class="show-time">8:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-06-22">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/conorbyrne-jun22-2023.webp" alt="Conor Byrne Pub show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Thu, June 22, 2023</div>
+          <div class="show-event">86 Miles / Daisy Wrench / The Desolate Coast</div>
+          <div class="show-venue">Conor Byrne Pub &middot; 5140 Ballard Ave NW, Seattle, WA</div>
+          <div class="show-time">8:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-05-20">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/thevalley-may20-2023.webp" alt="The Valley show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Sat, May 20, 2023</div>
+          <div class="show-event">86 Miles w/ Daisy Wrench &amp; Sons of Ferdinand</div>
+          <div class="show-venue">The Valley &middot; 1206 Puyallup Ave, Tacoma, WA</div>
+          <div class="show-time">8:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-05-06">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/bluemoon-may6-2023.webp" alt="Blue Moon Tavern show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Sat, May 6, 2023</div>
+          <div class="show-event">Naked Society / 86 Miles / Tales From The Birdbath / 60 Year Old Punk</div>
+          <div class="show-venue">Blue Moon Tavern &middot; 712 NE 45th St, Seattle, WA</div>
+          <div class="show-time">9:00 PM</div>
+        </div>
+      </div>
+      <div class="past-card has-flyer" data-date="2023-01-20">
+        <div class="past-card-flyerwrap">
+          <img src="images/shows/darrells-jan20-2023.webp" alt="Darrell's Tavern show flyer"/>
+        </div>
+        <div class="past-card-info">
+          <div class="show-date">Fri, January 20, 2023</div>
+          <div class="show-event">Desolate Coast / The Subjunctives / The Delstroyers / 86 Miles</div>
+          <div class="show-venue">Darrell's Tavern &middot; 18041 Aurora Ave N, Shoreline, WA</div>
+          <div class="show-time">8:00 PM</div>
         </div>
       </div>
     </div>
@@ -481,32 +725,38 @@ a[href="#listen"]{display:none}
   <div class="photos-header"><span class="photos-label">Photo Gallery</span></div>
   <div class="photo-grid">
     <!-- Row 1-2: large left + 4 small right -->
-    <div class="photo-item feat-l" onclick="openLightbox(0)"><img src="images/stairs.webp" alt="86 Miles - stairs"/></div>
-    <div class="photo-item" onclick="openLightbox(1)"><img src="images/teagan.webp" alt="86 Miles - Teagan"/></div>
-    <div class="photo-item" onclick="openLightbox(2)"><img src="images/gallery/86MilesBand_photo_18.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(3)"><img src="images/gallery/86MilesBand_photo_11.webp" alt="86 Miles"/></div>
+    <div class="photo-item feat-l" onclick="openLightbox(0)"><img src="images/gallery/86MilesBand_photo_1.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(1)"><img src="images/gallery/86MilesBand_photo_2.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(2)"><img src="images/gallery/86MilesBand_photo_3.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(3)"><img src="images/gallery/86MilesBand_photo_18.webp" alt="86 Miles"/></div>
     <div class="photo-item" onclick="openLightbox(4)"><img src="images/gallery/86MilesBand_photo_16.webp" alt="86 Miles"/></div>
     <!-- Row 3-4: 4 small left + large right -->
-    <div class="photo-item feat-r" onclick="openLightbox(5)"><img src="images/big-world-tall.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(6)"><img src="images/gallery/86MilesBand_photo_7.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(7)"><img src="images/gallery/86MilesBand_photo_12.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(8)"><img src="images/gallery/86MilesBand_photo_9.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(9)"><img src="images/gallery/86MilesBand_photo_5.webp" alt="86 Miles"/></div>
+    <div class="photo-item feat-r" onclick="openLightbox(5)"><img src="images/gallery/86MilesBand_photo_21.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(6)"><img src="images/gallery/86MilesBand_photo_22.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(7)"><img src="images/gallery/86MilesBand_photo_25.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(8)"><img src="images/gallery/86MilesBand_photo_27.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(9)"><img src="images/gallery/86MilesBand_photo_28.webp" alt="86 Miles"/></div>
     <!-- Row 5-6: large left + 4 small right -->
-    <div class="photo-item feat-l" onclick="openLightbox(10)"><img src="images/gallery/86MilesBand_photo_3.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(11)"><img src="images/gallery/86MilesBand_photo_8.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(12)"><img src="images/gallery/86MilesBand_photo_13.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(13)"><img src="images/gallery/86MilesBand_photo_14.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(14)"><img src="images/gallery/86MilesBand_photo_15.webp" alt="86 Miles"/></div>
+    <div class="photo-item feat-l" onclick="openLightbox(10)"><img src="images/gallery/86MilesBand_photo_29.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(11)"><img src="images/gallery/86MilesBand_photo_30.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(12)"><img src="images/gallery/86MilesBand_photo_31.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(13)"><img src="images/gallery/86MilesBand_photo_32.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(14)"><img src="images/gallery/86MilesBand_photo_33.webp" alt="86 Miles"/></div>
     <!-- Row 7-8: 4 small left + large right -->
-    <div class="photo-item feat-r" onclick="openLightbox(15)"><img src="images/gallery/86MilesBand_photo_4.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(16)"><img src="images/gallery/86MilesBand_photo_19.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(17)"><img src="images/gallery/86MilesBand_photo_17.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(18)"><img src="images/gallery/86MilesBand_photo_2.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(19)"><img src="images/gallery/86MilesBand_photo_6.webp" alt="86 Miles"/></div>
-    <!-- Row 9-10: large left + small right -->
-    <div class="photo-item feat-l" onclick="openLightbox(20)"><img src="images/gallery/86MilesBand_photo_10.webp" alt="86 Miles"/></div>
-    <div class="photo-item" onclick="openLightbox(21)"><img src="images/gallery/86MilesBand_photo_1.webp" alt="86 Miles"/></div>
+    <div class="photo-item feat-r" onclick="openLightbox(15)"><img src="images/gallery/86MilesBand_photo_34.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(16)"><img src="images/gallery/86MilesBand_photo_7.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(17)"><img src="images/gallery/86MilesBand_photo_12.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(18)"><img src="images/gallery/86MilesBand_photo_8.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(19)"><img src="images/gallery/86MilesBand_photo_13.webp" alt="86 Miles"/></div>
+    <!-- Row 9-10: large left + 4 small right -->
+    <div class="photo-item feat-l" onclick="openLightbox(20)"><img src="images/gallery/86MilesBand_photo_14.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(21)"><img src="images/gallery/86MilesBand_photo_4.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(22)"><img src="images/gallery/86MilesBand_photo_17.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(23)"><img src="images/gallery/86MilesBand_photo_6.webp" alt="86 Miles"/></div>
+    <div class="photo-item" onclick="openLightbox(24)"><img src="images/gallery/86MilesBand_photo_10.webp" alt="86 Miles"/></div>
+    <!-- Row 11-12: large left -->
+    <div class="photo-item feat-r" onclick="openLightbox(25)"><img src="images/gallery/86MilesBand_photo_35.webp" alt="86 Miles"/></div>
+    <div class="photo-item placeholder"></div>
     <div class="photo-item placeholder"></div>
     <div class="photo-item placeholder"></div>
     <div class="photo-item placeholder"></div>
@@ -563,28 +813,32 @@ a[href="#listen"]{display:none}
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
 <script>
 const lbPhotos = [
-  "images/stairs.webp",
-  "images/teagan.webp",
+  "images/gallery/86MilesBand_photo_1.webp",
+  "images/gallery/86MilesBand_photo_2.webp",
+  "images/gallery/86MilesBand_photo_3.webp",
   "images/gallery/86MilesBand_photo_18.webp",
-  "images/gallery/86MilesBand_photo_11.webp",
   "images/gallery/86MilesBand_photo_16.webp",
-  "images/big-world-tall.webp",
+  "images/gallery/86MilesBand_photo_21.webp",
+  "images/gallery/86MilesBand_photo_22.webp",
+  "images/gallery/86MilesBand_photo_25.webp",
+  "images/gallery/86MilesBand_photo_27.webp",
+  "images/gallery/86MilesBand_photo_28.webp",
+  "images/gallery/86MilesBand_photo_29.webp",
+  "images/gallery/86MilesBand_photo_30.webp",
+  "images/gallery/86MilesBand_photo_31.webp",
+  "images/gallery/86MilesBand_photo_32.webp",
+  "images/gallery/86MilesBand_photo_33.webp",
+  "images/gallery/86MilesBand_photo_34.webp",
   "images/gallery/86MilesBand_photo_7.webp",
   "images/gallery/86MilesBand_photo_12.webp",
-  "images/gallery/86MilesBand_photo_9.webp",
-  "images/gallery/86MilesBand_photo_5.webp",
-  "images/gallery/86MilesBand_photo_3.webp",
   "images/gallery/86MilesBand_photo_8.webp",
   "images/gallery/86MilesBand_photo_13.webp",
   "images/gallery/86MilesBand_photo_14.webp",
-  "images/gallery/86MilesBand_photo_15.webp",
   "images/gallery/86MilesBand_photo_4.webp",
-  "images/gallery/86MilesBand_photo_19.webp",
   "images/gallery/86MilesBand_photo_17.webp",
-  "images/gallery/86MilesBand_photo_2.webp",
   "images/gallery/86MilesBand_photo_6.webp",
   "images/gallery/86MilesBand_photo_10.webp",
-  "images/gallery/86MilesBand_photo_1.webp"
+  "images/gallery/86MilesBand_photo_35.webp"
 ];
 let lbIdx = 0;
 function openLightbox(i) {
@@ -606,6 +860,49 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') lbGo(-1);
   if (e.key === 'ArrowRight') lbGo(1);
 });
+
+// FEATURED SHOWS — tilt, uniform heights
+(function(){
+  var grid = document.getElementById('featuredGrid');
+  if(!grid) return;
+
+  // Random tilt on featured flyers
+  grid.querySelectorAll('.featured-flyer img').forEach(function(img){
+    var tilt = ((Math.random() * 5) - 2.5).toFixed(1);
+    img.style.setProperty('--tilt', tilt + 'deg');
+  });
+
+  function fixFeatured(){
+    var cards = grid.querySelectorAll('.featured-card');
+
+    // Uniform info height
+    var maxH = 0;
+    cards.forEach(function(c){
+      var info = c.querySelector('.featured-info');
+      if(info) maxH = Math.max(maxH, info.offsetHeight);
+    });
+    if(maxH > 0){
+      cards.forEach(function(c){
+        var info = c.querySelector('.featured-info');
+        if(info){
+          info.style.minHeight = maxH + 'px';
+          info.style.display = 'flex';
+          info.style.flexDirection = 'column';
+          info.style.justifyContent = 'flex-end';
+        }
+        c.style.setProperty('--info-h', maxH + 'px');
+      });
+    }
+  }
+
+  var imgs = grid.querySelectorAll('.featured-flyer img');
+  var loaded = 0;
+  imgs.forEach(function(img){
+    if(img.complete){ loaded++; if(loaded===imgs.length) fixFeatured(); }
+    else img.addEventListener('load', function(){ loaded++; if(loaded===imgs.length) fixFeatured(); });
+  });
+  if(imgs.length === 0) fixFeatured();
+})();
 
 // PAST SHOWS SCROLL
 (function(){
@@ -629,14 +926,16 @@ document.addEventListener('keydown', e => {
 const nav = document.getElementById('navbar');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
 
-// SNAP TO SECTIONS
+// SNAP TO SECTIONS (delayed to avoid triggering on reload scroll-restore)
 (function(){
   var sections = ['hero','shows','photos'];
   var state = {};
   sections.forEach(function(id){ state[id] = false; });
   var ticking = false;
+  var enabled = false;
+  setTimeout(function(){ enabled = true; }, 800);
   window.addEventListener('scroll', function(){
-    if(ticking) return;
+    if(!enabled || ticking) return;
     ticking = true;
     requestAnimationFrame(function(){
       ticking = false;
@@ -783,8 +1082,30 @@ document.getElementById('pScrubber').onclick=function(e){const r=this.getBoundin
   if(window.matchMedia('(max-width:1024px)').matches) return;
   var overlay=document.getElementById('flyerOverlay');
   var oImg=document.getElementById('flyerOverlayImg');
+  var oInfo=document.getElementById('flyerOverlayInfo');
   if(!overlay||!oImg) return;
   var tag=document.getElementById('flyerCursorTag');
+
+  function showOverlay(imgSrc, imgAlt, infoEl){
+    var tilt=((Math.random()*6)-3).toFixed(1);
+    overlay.style.setProperty('--tilt',tilt+'deg');
+    oImg.src=imgSrc;
+    oImg.alt=imgAlt;
+    if(oInfo && infoEl){
+      var date=infoEl.querySelector('.featured-date,.show-date');
+      var event=infoEl.querySelector('.featured-event,.show-event');
+      var venue=infoEl.querySelector('.featured-venue,.show-venue');
+      var time=infoEl.querySelector('.featured-time,.show-time');
+      oInfo.innerHTML=
+        (date?'<div class="overlay-date">'+date.textContent+'</div>':'')+
+        (event?'<div class="overlay-event">'+event.textContent+'</div>':'')+
+        (venue?'<div class="overlay-venue">'+venue.innerHTML+'</div>':'')+
+        (time?'<div class="overlay-time">'+time.innerHTML+'</div>':'');
+    } else if(oInfo){
+      oInfo.innerHTML='';
+    }
+    overlay.classList.add('active');
+  }
 
   document.querySelectorAll('.featured-flyer').forEach(function(flyer){
     flyer.addEventListener('mouseenter',function(){
@@ -800,11 +1121,21 @@ document.getElementById('pScrubber').onclick=function(e){const r=this.getBoundin
       if(tag) tag.style.opacity='0';
       var img=flyer.querySelector('img');
       if(!img) return;
-      var tilt=((Math.random()*6)-3).toFixed(1);
-      overlay.style.setProperty('--tilt',tilt+'deg');
-      oImg.src=img.src;
-      oImg.alt=img.alt;
-      overlay.classList.add('active');
+      var card=flyer.closest('.featured-card');
+      var infoEl=card?card.querySelector('.featured-info'):null;
+      showOverlay(img.src, img.alt, infoEl);
+    });
+  });
+
+  // Past show flyers — click to view only, no cursor tag
+  document.querySelectorAll('.past-card-flyerwrap').forEach(function(flyer){
+    flyer.style.cursor='pointer';
+    flyer.addEventListener('click',function(){
+      var img=flyer.querySelector('img');
+      if(!img) return;
+      var card=flyer.closest('.past-card');
+      var infoEl=card?card.querySelector('.past-card-info'):null;
+      showOverlay(img.src, img.alt, infoEl);
     });
   });
 
@@ -812,14 +1143,190 @@ document.getElementById('pScrubber').onclick=function(e){const r=this.getBoundin
 })();
 </script>
 <script>
-// HIDE "COMING UP" TAG FOR PAST SHOWS
-document.querySelectorAll('.featured-upcoming').forEach(function(tag){
-  var dateEl = tag.parentElement.querySelector('.featured-date');
-  if(!dateEl) return;
-  var d = new Date(dateEl.textContent.replace(/^\w+,\s*/,''));
-  d.setHours(23,59,59);
-  if(d < new Date()) tag.style.display='none';
-});
+// DYNAMIC SHOW TAGS + AUTO-MOVE TO PAST
+(function(){
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var pastGrid = document.getElementById('pastGrid');
+  var featured = document.querySelector('.shows-featured');
+
+  function parseDate(str){
+    var p = str.split('-');
+    return new Date(+p[0], +p[1]-1, +p[2]);
+  }
+
+  // Collect featured cards and sort: upcoming (soonest first), then just-passed (most recent first)
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.featured-card[data-date]'));
+  cards.forEach(function(card){
+    card._showDate = parseDate(card.getAttribute('data-date'));
+    card._diff = Math.round((card._showDate - today) / 86400000);
+  });
+  cards.sort(function(a, b){
+    var aUp = a._diff >= 0 ? 0 : 1;
+    var bUp = b._diff >= 0 ? 0 : 1;
+    if(aUp !== bUp) return aUp - bUp; // upcoming before past
+    if(aUp === 0) return a._showDate - b._showDate; // upcoming: soonest first
+    return b._showDate - a._showDate; // past: most recent first
+  });
+
+  // Re-append in sorted order, then process tags / auto-move
+  cards.forEach(function(card){ featured.appendChild(card); });
+
+  cards.forEach(function(card){
+    var tag = card.querySelector('.featured-upcoming');
+    var diff = card._diff;
+
+    if(diff > 21){
+      if(tag) tag.textContent = 'COMING UP!';
+    } else if(diff > 1){
+      if(tag) tag.textContent = 'Coming Up in ' + diff + ' Days!';
+    } else if(diff === 1){
+      if(tag) tag.textContent = 'TOMORROW!!';
+    } else if(diff === 0){
+      if(tag) tag.textContent = 'TODAY!';
+    } else {
+      // Any past show — move to past shows immediately, keep a "recent" tag for a short window
+      var recentTag = null;
+      if(diff === -1) recentTag = 'YESTERDAY!';
+      else if(diff >= -7) recentTag = 'JUST PASSED!';
+
+      var flyerImg = card.querySelector('.featured-flyer img');
+      var dateEl = card.querySelector('.featured-date');
+      var festivalEl = card.querySelector('.featured-festival');
+      var eventEl = card.querySelector('.featured-event');
+      var venueEl = card.querySelector('.featured-venue');
+      var timeEl = card.querySelector('.featured-time');
+
+      var pastCard = document.createElement('div');
+      pastCard.className = 'past-card' + (flyerImg ? ' has-flyer' : '');
+      pastCard.setAttribute('data-date', card.getAttribute('data-date'));
+
+      var html = '';
+      if(flyerImg){
+        html += '<div class="past-card-flyerwrap"><img src="'+flyerImg.src+'" alt="'+flyerImg.alt+'"/></div>';
+      }
+      html += '<div class="past-card-info">';
+      if(recentTag) html += '<span class="show-recent-tag">'+recentTag+'</span>';
+      if(dateEl) html += '<div class="show-date">'+dateEl.textContent+'</div>';
+      if(festivalEl) html += '<div class="show-festival">'+festivalEl.innerHTML+'</div>';
+      if(eventEl) html += '<div class="show-event">'+eventEl.innerHTML+'</div>';
+      if(venueEl) html += '<div class="show-venue">'+venueEl.innerHTML+'</div>';
+      if(timeEl) html += '<div class="show-time">'+timeEl.innerHTML+'</div>';
+      html += '</div>';
+      pastCard.innerHTML = html;
+
+      // Insert in date order (newest first)
+      var inserted = false;
+      var existing = pastGrid.querySelectorAll('.past-card[data-date]');
+      for(var i = 0; i < existing.length; i++){
+        var ed = parseDate(existing[i].getAttribute('data-date'));
+        if(card._showDate > ed){ pastGrid.insertBefore(pastCard, existing[i]); inserted = true; break; }
+      }
+      if(!inserted) pastGrid.appendChild(pastCard);
+
+      card.remove();
+    }
+  });
+
+  // Hide featured section if empty
+  if(featured && !featured.querySelector('.featured-card')) featured.style.display = 'none';
+
+  // Random slight tilt on all past show flyers
+  pastGrid.querySelectorAll('.past-card.has-flyer .past-card-flyerwrap img').forEach(function(img){
+    var tilt = ((Math.random() * 5) - 2.5).toFixed(1);
+    img.style.setProperty('--tilt', tilt + 'deg');
+  });
+
+  // Auto-classify flyer orientation: flyer-vertical, flyer-square, flyer-horizontal, or venue-logo (manual)
+  function classifyFlyers(){
+    pastGrid.querySelectorAll('.past-card.has-flyer').forEach(function(card){
+      if(card.classList.contains('venue-logo')) return;
+      var img = card.querySelector('.past-card-flyerwrap img');
+      if(!img || !img.naturalWidth) return;
+      card.classList.remove('flyer-vertical','flyer-square','flyer-horizontal');
+      var ratio = img.naturalWidth / img.naturalHeight;
+      if(ratio < 0.85){
+        card.classList.add('flyer-vertical');
+      } else if(ratio <= 1.15){
+        card.classList.add('flyer-square');
+      } else {
+        card.classList.add('flyer-horizontal');
+      }
+    });
+  }
+
+  // Stretch cards so text sits to the right of wide flyers, and add margin to prevent overlap
+  function fixFlyerOverlap(){
+    var cards = pastGrid.querySelectorAll('.past-card');
+    cards.forEach(function(c){ c.style.marginLeft = ''; c.style.minWidth = ''; c.style.maxWidth = ''; });
+    // Find tallest info element and apply uniform height to all cards
+    var maxInfoH = 0;
+    cards.forEach(function(c){
+      var info = c.querySelector('.past-card-info');
+      if(info) maxInfoH = Math.max(maxInfoH, info.offsetHeight);
+    });
+    if(maxInfoH > 0){
+      cards.forEach(function(c){
+        var info = c.querySelector('.past-card-info');
+        if(info){
+          info.style.minHeight = maxInfoH + 'px';
+          info.style.display = 'flex';
+          info.style.flexDirection = 'column';
+          info.style.justifyContent = 'flex-end';
+        }
+        if(c.classList.contains('has-flyer')){
+          c.style.setProperty('--info-h', maxInfoH + 'px');
+        }
+      });
+    }
+    for(var i = 0; i < cards.length; i++){
+      var wrap = cards[i].querySelector('.past-card-flyerwrap');
+      if(!wrap) continue;
+      var img = wrap.querySelector('img');
+      if(!img || !img.complete || !img.naturalWidth) continue;
+      var imgW = img.offsetWidth;
+      var cardW = cards[i].offsetWidth;
+      // If the flyer image is wider than its allocated space, adjust card sizing
+      if(imgW > cardW * 0.55){
+        if(cards[i].classList.contains('flyer-horizontal')){
+          // For horizontal flyers: set flyerwrap to exact image width, card sized tightly
+          wrap.style.width = imgW + 'px';
+          var newMin = imgW + 180;
+          cards[i].style.minWidth = newMin + 'px';
+          cards[i].style.maxWidth = newMin + 'px';
+        } else {
+          var newMin = Math.ceil(imgW / 0.55) + 16;
+          cards[i].style.minWidth = newMin + 'px';
+          cards[i].style.maxWidth = newMin + 'px';
+        }
+      }
+      // Check if flyer still overflows card right edge and add margin to next card
+      var cardRect = cards[i].getBoundingClientRect();
+      var imgRect = img.getBoundingClientRect();
+      var overflow = imgRect.right - cardRect.right;
+      if(overflow > 0 && cards[i+1]){
+        cards[i+1].style.marginLeft = Math.ceil(overflow + 8) + 'px';
+      }
+    }
+  }
+  // Run after all images load
+  var flyerImgs = pastGrid.querySelectorAll('.past-card-flyerwrap img');
+  var loaded = 0;
+  function onAllLoaded(){ classifyFlyers(); fixFlyerOverlap(); }
+  flyerImgs.forEach(function(img){
+    if(img.complete){ loaded++; if(loaded===flyerImgs.length) onAllLoaded(); }
+    else img.addEventListener('load', function(){ loaded++; if(loaded===flyerImgs.length) onAllLoaded(); });
+  });
+  if(flyerImgs.length === 0) onAllLoaded();
+
+  // Re-check past scroll arrows
+  var arrowL = document.getElementById('pastScrollLeft');
+  var arrowR = document.getElementById('pastScrollRight');
+  if(pastGrid && arrowL && arrowR){
+    arrowL.classList.toggle('hidden', pastGrid.scrollLeft <= 4);
+    arrowR.classList.toggle('hidden', pastGrid.scrollLeft + pastGrid.clientWidth >= pastGrid.scrollWidth - 4);
+  }
+})();
 </script>
 </body>
 </html>
