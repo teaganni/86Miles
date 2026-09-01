@@ -157,6 +157,8 @@ a[href="#listen"]{display:none}
 .featured-card:hover .featured-flyer img{transform:rotate(var(--tilt,-1.5deg)) scale(1.02)}
 .featured-flyer.no-flyer{aspect-ratio:11/17;border:1px dashed var(--border);box-sizing:border-box;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.02)}
 .featured-flyer.no-flyer .no-flyer-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 16px;line-height:1.6}
+.featured-flyer.venue-logo{aspect-ratio:11/17;border:1px solid var(--border);box-sizing:border-box;align-items:center;justify-content:center;background:rgba(255,255,255,.02);padding:28px}
+.featured-flyer.venue-logo img{height:auto;width:auto;max-height:65%;max-width:70%;object-fit:contain;box-shadow:none;transform:none;opacity:.6}
 .featured-info{padding:22px 22px 22px 28px;align-self:flex-end;position:relative;z-index:1;box-sizing:border-box}
 .featured-date{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .featured-event{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:var(--light);line-height:1.35;margin-bottom:6px}
@@ -167,6 +169,7 @@ a[href="#listen"]{display:none}
 .featured-venue{font-size:13px;color:var(--dim);line-height:1.5;margin-top:10px}
 .featured-time{font-size:12px;color:var(--muted);margin-top:3px}
 .featured-upcoming{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:6px 14px;margin-bottom:12px}
+.featured-tbc{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--light);background:transparent;border:1px solid var(--muted);padding:5px 13px;margin-bottom:12px;margin-left:8px}
 
 /* Past shows header */
 .shows-past-header{
@@ -482,27 +485,41 @@ a[href="#listen"]{display:none}
       </div>
     </div>
     <div class="featured-card" data-date="2026-10-09">
-      <div class="featured-flyer no-flyer">
-        <span class="no-flyer-label">Poster<br>Coming Soon</span>
+      <div class="featured-flyer venue-logo">
+        <img src="images/shows/darrells-logo.webp" alt="Darrell's Tavern logo"/>
       </div>
       <div class="featured-info">
         <span class="featured-upcoming">COMING UP!</span>
         <div class="featured-date">Fri, October 9, 2026</div>
-        <div class="featured-event">86 Miles w/ TBD</div>
+        <div class="featured-event">86 Miles / Glorybots</div>
         <div class="featured-venue">Darrell's Tavern &middot; 18041 Aurora Ave N, Shoreline, WA</div>
         <div class="featured-time">8 PM Doors &middot; 9 PM Show &middot; $10</div>
       </div>
     </div>
-    <div class="featured-card hidden-show" data-date="2026-08-29">
+    <div class="featured-card" data-date="2026-09-19">
       <div class="featured-flyer no-flyer">
         <span class="no-flyer-label">Poster<br>Coming Soon</span>
       </div>
       <div class="featured-info">
         <span class="featured-upcoming">COMING UP!</span>
-        <div class="featured-date">Sat, August 29, 2026</div>
-        <div class="featured-event">Yard Party w/ 86 Miles &amp; TBD</div>
+        <span class="featured-tbc">To Be Confirmed</span>
+        <div class="featured-date">Sat, September 19, 2026</div>
+        <div class="featured-event">Yard Party w/ 86 Miles &amp; Mutton</div>
         <div class="featured-venue">Ballard, Seattle &middot; Address TBD</div>
         <div class="featured-time">6 PM &middot; Price TBD</div>
+      </div>
+    </div>
+    <div class="featured-card" data-date="2026-09-12">
+      <div class="featured-flyer">
+        <img src="images/shows/deadend-sep12-2026.webp" alt="Dead End Block Party show flyer"/>
+      </div>
+      <div class="featured-info">
+        <span class="featured-upcoming">COMING UP!</span>
+        <div class="featured-date">Sat, September 12, 2026</div>
+        <div class="featured-festival">Dead End Block Party</div>
+        <div class="featured-event">The Black Tones / Wish.U.Luv &amp; Vitamin D / 86 Miles / Nurse Ratchett / THC / Frequency Jones / El Steiner / Hillbourne / Glass Cannons / Underexposed / Chard / Square Peg</div>
+        <div class="featured-venue">Columbia City, Seattle &middot; 4518 S. Ferdinand St, Seattle, WA 98118</div>
+        <div class="featured-time">12:30 PM &ndash; 11 PM &middot; Potluck BBQ &amp; Beer Garden &middot; 86 Miles at 7:40 PM</div>
       </div>
     </div>
     <div class="featured-card" data-date="2026-11-07">
@@ -513,7 +530,7 @@ a[href="#listen"]{display:none}
         <span class="featured-upcoming">COMING UP!</span>
         <div class="featured-date">Sat, November 7, 2026</div>
         <!-- Not yet announced: <div class="featured-festival"><a href="https://cloudbreakmusicfest.org" target="_blank" rel="noopener">Cloudbreak Music Fest 2026</a></div> -->
-        <div class="featured-event">86 Miles / How To Be Human</div>
+        <div class="featured-event">How To Be Human / 86 Miles / Nurse Ratchett</div>
         <div class="featured-venue">Tim's Tavern &middot; 9655 16th Ave SW, Seattle, WA</div>
         <div class="featured-time">Time &amp; Price TBD</div>
       </div>
