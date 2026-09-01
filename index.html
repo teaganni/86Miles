@@ -184,7 +184,7 @@ a[href="#listen"]{display:none}
 .past-grid::-webkit-scrollbar{display:none}
 .past-card{border:none;overflow:hidden;background:rgba(12,30,16,.45);min-width:calc((100% - 72px) / 3.5);max-width:calc((100% - 72px) / 3.5);flex-shrink:0}
 .past-card.has-flyer{position:relative;display:flex;flex-direction:row;overflow:visible;background:none;align-self:flex-end;align-items:flex-end}
-.past-card.has-flyer .past-card-flyerwrap{width:55%;flex-shrink:0;overflow:visible;z-index:2;display:flex;align-items:flex-end;margin-bottom:-12px;height:340px}
+.past-card.has-flyer .past-card-flyerwrap{width:55%;flex-shrink:0;overflow:visible;z-index:2;display:flex;align-items:flex-end;margin-bottom:-12px;height:340px;cursor:pointer}
 .past-card.has-flyer .past-card-flyerwrap img{height:100%;width:auto;display:block;box-shadow:0 4px 16px rgba(0,0,0,.5);transform:rotate(var(--tilt,-1.5deg))}
 .past-card.has-flyer.flyer-vertical .past-card-flyerwrap{height:400px}
 .past-card.has-flyer.flyer-square .past-card-flyerwrap{height:340px}
@@ -1145,16 +1145,20 @@ document.getElementById('pScrubber').onclick=function(e){const r=this.getBoundin
   });
 
   // Past show flyers — click to view only, no cursor tag
-  document.querySelectorAll('.past-card-flyerwrap').forEach(function(flyer){
-    flyer.style.cursor='pointer';
-    flyer.addEventListener('click',function(){
-      var img=flyer.querySelector('img');
+  // Delegated so it also covers past-card flyers created later by the
+  // auto-move-to-past script (shows that transition from upcoming to past).
+  var pastGridEl = document.getElementById('pastGrid');
+  if(pastGridEl){
+    pastGridEl.addEventListener('click', function(e){
+      var flyer = e.target.closest('.past-card-flyerwrap');
+      if(!flyer || !pastGridEl.contains(flyer)) return;
+      var img = flyer.querySelector('img');
       if(!img) return;
-      var card=flyer.closest('.past-card');
-      var infoEl=card?card.querySelector('.past-card-info'):null;
+      var card = flyer.closest('.past-card');
+      var infoEl = card ? card.querySelector('.past-card-info') : null;
       showOverlay(img.src, img.alt, infoEl);
     });
-  });
+  }
 
   overlay.addEventListener('click',function(){overlay.classList.remove('active');});
 })();
