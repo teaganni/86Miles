@@ -22,6 +22,7 @@
   --gold:#948254;
   --burgundy:#013D10;
   --navbg:#020703;
+  --hot:#f2b1ac;
 }
 html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--white);font-family:'Lato',sans-serif;font-weight:300;font-size:13px;line-height:1.75;letter-spacing:.01em;overflow-x:hidden}
@@ -91,6 +92,9 @@ nav.scrolled .nav-links{opacity:1;pointer-events:auto}
   max-width:100%;
 }
 .about-text em{font-style:italic;color:var(--gold)}
+.hero-upcoming-note{margin-top:20px;display:flex;flex-direction:column;gap:3px}
+.hero-upcoming-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--hot);font-weight:700;margin-bottom:3px}
+.hero-upcoming-line{font-family:'Lato',sans-serif;font-size:13px;color:var(--hot);line-height:1.6}
 .hero-nav{position:absolute;top:130px;left:0;z-index:5;display:flex;flex-direction:column;gap:12px;list-style:none;padding:0 48px}
 .hero-nav a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:color .2s;font-weight:400}
 .hero-nav a:hover{color:var(--white)}
@@ -306,6 +310,7 @@ a[href="#listen"]{display:none}
 .footer-cta-btn.outline:hover{border-color:var(--white) !important;color:var(--white) !important}
 .footer-col-label,.footer-cta-eyebrow{color:var(--dim) !important}
 #shows{border-top:1px solid var(--border);padding:48px 48px 160px}
+#shows.no-upcoming{min-height:0;padding-bottom:64px}
 #site-footer{border-top:1px solid var(--border)}
 
 /* PHOTOS */
@@ -1261,8 +1266,30 @@ document.getElementById('pScrubber').onclick=function(e){const r=this.getBoundin
     }
   });
 
-  // Hide featured section if empty
-  if(featured && !featured.querySelector('.featured-card')) featured.style.display = 'none';
+  // Hide featured section if empty, and tighten the section so it doesn't leave a tall empty gap
+  var upcomingCards = featured ? featured.querySelectorAll('.featured-card') : [];
+  if(featured && !upcomingCards.length){
+    featured.style.display = 'none';
+    var showsSection = document.getElementById('shows');
+    if(showsSection) showsSection.classList.add('no-upcoming');
+  }
+
+  // Hero teaser note: lists upcoming shows, only exists in the DOM when there are any
+  var aboutEl = document.getElementById('about');
+  if(aboutEl && upcomingCards.length){
+    var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var noteLines = Array.prototype.map.call(upcomingCards, function(card){
+      var d = card._showDate;
+      var venueEl = card.querySelector('.featured-venue');
+      var venue = venueEl ? venueEl.textContent.split('·')[0].trim() : '';
+      return monthNames[d.getMonth()] + ' ' + d.getDate() + ' - ' + venue;
+    });
+    var note = document.createElement('div');
+    note.className = 'hero-upcoming-note';
+    note.innerHTML = '<span class="hero-upcoming-label">Upcoming Shows!</span>' +
+      noteLines.map(function(line){ return '<span class="hero-upcoming-line">' + line + '</span>'; }).join('');
+    aboutEl.appendChild(note);
+  }
 
   // Random slight tilt on all past show flyers
   pastGrid.querySelectorAll('.past-card.has-flyer .past-card-flyerwrap img').forEach(function(img){
